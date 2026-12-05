@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 ### Removed
 ### Security
+- Fail generated project CI and deploy when uv.lock is out of sync with pyproject.toml by using UV_LOCKED and --locked instead of --frozen
 
 ## [11.0.0] - 2026-11-11
 ### Added

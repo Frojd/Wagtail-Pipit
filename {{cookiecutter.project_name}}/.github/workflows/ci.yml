@@ -11,6 +11,9 @@ on:
 permissions:
   contents: read
 
+env:
+  UV_LOCKED: 1
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -53,7 +56,7 @@ jobs:
           python-version: '3.14'
 
       - name: Install Python dependencies
-        run: cd src && uv sync --frozen --group dev
+        run: cd src && uv sync --locked --group dev
 
       - name: Lint with ruff
         run: |
@@ -140,7 +143,7 @@ jobs:
           python-version: '3.14'
 
       - name: Install Python dependencies
-        run: cd src && uv sync --frozen --group dev
+        run: cd src && uv sync --locked --group dev
 
       - name: Run tests
         run: |
@@ -184,7 +187,7 @@ jobs:
           python-version: '3.14'
 
       - name: Audit GitHub Actions workflows
-        run: uv run --project .github/tools --frozen --only-group zizmor zizmor --min-confidence medium .
+        run: uv run --project .github/tools --locked --only-group zizmor zizmor --min-confidence medium .
 
   security-deps:
     runs-on: ubuntu-26.04
@@ -199,10 +202,10 @@ jobs:
 
       - name: Audit Python dependencies
         run: |
-          audit() { uv run --project .github/tools --frozen --only-group pip-audit pip-audit -r /dev/stdin; }
-          uv export --project src --frozen --no-dev | audit
-          uv export --project deploy --frozen | audit
-          uv export --project .github/tools --frozen --all-groups | audit
+          audit() { uv run --project .github/tools --locked --only-group pip-audit pip-audit -r /dev/stdin; }
+          uv export --project src --locked --no-dev | audit
+          uv export --project deploy --locked | audit
+          uv export --project .github/tools --locked --all-groups | audit
 
       - name: Audit npm dependencies
         run: npm audit --audit-level=high

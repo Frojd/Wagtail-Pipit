@@ -29,6 +29,9 @@ on:
 permissions:
   contents: read
 
+env:
+  UV_LOCKED: 1
+
 jobs:
   build-frontend:
     runs-on: ubuntu-26.04
@@ -158,7 +161,7 @@ jobs:
 
       - name: Install Ansible and Ansistrano
         run: |
-          uv sync --project deploy --frozen
+          uv sync --project deploy --locked
           echo "$PWD/deploy/.venv/bin" >> $GITHUB_PATH
           cd deploy
           ansible-galaxy install -r requirements.yml
@@ -260,7 +263,7 @@ jobs:
 
       - name: Install Ansible and Ansistrano
         run: |
-          uv sync --project deploy --frozen
+          uv sync --project deploy --locked
           echo "$PWD/deploy/.venv/bin" >> $GITHUB_PATH
           cd deploy
           ansible-galaxy install -r requirements.yml
