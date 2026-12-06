@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fail generated project CI and deploy when uv.lock is out of sync with pyproject.toml by using UV_LOCKED and --locked instead of --frozen (@marteinn)
 - Add a 3 day npm min-release-age cooldown to the frontend .npmrc so manual installs skip freshly published package versions (@marteinn)
 - Add a 3 day uv exclude-newer cooldown to all pyproject.toml files so manual uv add and uv lock skip freshly published package versions (@marteinn)
+- Update filelock to 4.3.2 in the CI tools lock files to fix CVEs found by pip-audit (@marteinn)
 
 ## [11.0.0] - 2026-11-11
 ### Added
