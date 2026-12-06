@@ -39,6 +39,7 @@ stage = []
 package = false
 required-version = ">=0.13.4"
 no-build = true
+exclude-newer = "3 days"
 
 [tool.ruff]
 line-length = 88
