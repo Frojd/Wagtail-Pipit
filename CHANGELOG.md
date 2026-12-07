@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 ### Changed
+- Upgrade Next.js and eslint-config-next to 16.5.0 and commit the upgrade reminder block that next dev now writes to the frontend AGENTS.md (@marteinn)
 ### Fixed
 ### Removed
 ### Security
@@ -14,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add a 3 day npm min-release-age cooldown to the frontend .npmrc so manual installs skip freshly published package versions (@marteinn)
 - Add a 3 day uv exclude-newer cooldown to all pyproject.toml files so manual uv add and uv lock skip freshly published package versions (@marteinn)
 - Update filelock to 4.3.2 in the CI tools lock files to fix CVEs found by pip-audit (@marteinn)
+- Update cross-spawn to 7.1.2 and ws to 8.23.1 in the frontend lock file to fix a critical and a high npm audit finding (@marteinn)
 
 ## [11.0.0] - 2026-11-11
 ### Added
