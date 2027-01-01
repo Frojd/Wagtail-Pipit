@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- Add a Playwright E2E test suite and full-stack Docker Compose setup to generated projects, opt-in for project CI via cookiecutter and enabled by default in repo CI
 ### Changed
 - Upgrade Next.js and eslint-config-next to 16.5.0 and commit the upgrade reminder block that next dev now writes to the frontend AGENTS.md (@marteinn)
 ### Fixed

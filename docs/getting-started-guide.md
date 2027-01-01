@@ -42,6 +42,10 @@ Select software_license:
 1 - proprietary
 2 - MIT
 Choose from 1, 2 [1]: 1
+Select run_e2e_on_ci:
+1 - no
+2 - yes
+Choose from 1, 2 [1]: 1
 ```
 
 ## Setting up the frontend

@@ -72,7 +72,7 @@ RUN userdel -r ubuntu && rm -f /usr/bin/pebble
 RUN groupadd -g 1000 app && useradd -u 1000 -g 1000 -m app
 COPY --from=builder-image /home/app/venv /home/app/venv
 
-RUN mkdir /home/app/web /home/app/static
+RUN mkdir /home/app/web /home/app/static /home/app/media
 WORKDIR /home/app/web
 COPY . .
 
@@ -85,7 +85,7 @@ ENV PYTHONUNBUFFERED=1
 ENV VIRTUAL_ENV=/home/app/venv
 ENV PATH="/home/app/venv/bin:$PATH"
 
-RUN chown -R app:app /home/app/web && chown -R app:app /home/app/static
+RUN chown -R app:app /home/app/web /home/app/static /home/app/media
 
 # Required for collectstatic
 ENV PYTHONUNBUFFERED=1 \

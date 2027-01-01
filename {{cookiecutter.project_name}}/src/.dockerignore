@@ -1,0 +1,13 @@
+.env
+.env.local
+.env.*.local
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.coverage
+htmlcov
+media
+static

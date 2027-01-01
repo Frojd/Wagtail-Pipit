@@ -1,0 +1,86 @@
+name: {{cookiecutter.project_slug}}_e2e
+
+services:
+  web:
+    image: nginx:1.31
+    working_dir: /app
+    ports:
+      - "127.0.0.1:${E2E_PORT:-{{ cookiecutter.docker_web_port | int() + 10 }}}:80"
+    depends_on:
+      python:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    volumes:
+      - "./docker/files/static/502.html:/app/502.html:ro"
+      - "./docker/files/config/nginx.e2e.conf.template:/etc/nginx/templates/default.conf.template:ro"
+      - "e2e_media:/app/media:ro"
+    environment:
+      - PYTHON_HOST=http://python
+      - FRONTEND_HOST=http://frontend
+      - MEDIA_REMOTE_DOMAIN={{cookiecutter.domain_prod}}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/wt/health-check/"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  python:
+    image: frojd/{{cookiecutter.project_slug}}_python
+    build:
+      context: ./src
+      args:
+        - ENVIRONMENT=dev
+    command: "runserver"
+    volumes:
+      - "e2e_media:/home/app/media"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DEBUG_TOOLBAR=False
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/wt/health-check/"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+  frontend:
+    image: frojd/{{cookiecutter.project_slug}}_frontend
+    build:
+      context: ./frontend
+    depends_on:
+      python:
+        condition: service_healthy
+    environment:
+      - WAGTAIL_API_URL=http://web/wt/api/nextjs
+      - HOSTNAME=0.0.0.0
+      - PORT={{cookiecutter.nextjs_port}}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:{{cookiecutter.nextjs_port}}/api/draft').then(r => process.exit(r.status < 500 ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=app
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  e2e_media:

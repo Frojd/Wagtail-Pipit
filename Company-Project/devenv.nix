@@ -71,11 +71,11 @@ in
             proxy_pass http://127.0.0.1:${toString nextPort};
           }
 
-          location /_next/webpack-hmr {
+          location /_next/hmr {
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header Connection "upgrade";
-            proxy_pass http://127.0.0.1:${toString nextPort}/_next/webpack-hmr;
+            proxy_pass http://127.0.0.1:${toString nextPort}/_next/hmr;
           }
 
           location /_util {

@@ -7,6 +7,7 @@
 - [Installation](#installation)
 - [Where to go from here?](#where-to-go-from-here)
 - [Parallel Claude worktrees](#parallel-claude-worktrees)
+- [End-to-End Tests](#end-to-end-tests)
 - [Versioning](#versioning)
 - [Style Guide](#style-guide)
 - [Debugging](#debugging)
@@ -140,6 +141,25 @@ Other scripts in `scripts/worktree/`:
 
 If `stack-up` fails, see `.devenv/worktree-up.log`. A port that is already taken stops it with an error, change the slot in `devenv.local.nix`.
 
+
+## End-to-End Tests
+
+Playwright E2E tests live in `e2e/` and run against the full Docker stack (Postgres, Django/Wagtail, Next.js standalone, and nginx).
+
+```bash
+cd e2e
+npm ci
+npx playwright install chromium
+cd ..
+make e2e
+```
+
+To run against an already-running stack (for example a `devenv` worktree), set `E2E_BASE_URL`:
+
+```bash
+cd e2e
+E2E_BASE_URL=http://localhost:{{ cookiecutter.docker_web_port|int + 100 }} npm test
+```
 
 ## Versioning
 

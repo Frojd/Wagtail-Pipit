@@ -15,6 +15,7 @@ services:
       - "./src/static:/app/static"
     environment:
       - PYTHON_HOST=http://python
+      - FRONTEND_HOST=http://host.docker.internal
       - MEDIA_REMOTE_DOMAIN=example.com
 
   python:

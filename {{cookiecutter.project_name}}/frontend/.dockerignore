@@ -1,0 +1,7 @@
+node_modules
+.next
+.swc
+build
+storybook-static
+.env.local
+.env.*.local
