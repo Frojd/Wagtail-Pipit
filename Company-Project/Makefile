@@ -14,6 +14,14 @@ test:
 	docker compose run --rm python test
 	cd frontend && npm run test
 
+.PHONY: e2e
+e2e:
+	@project="company_project_e2e_$$$$"; \
+	docker compose -p "$$project" -f docker-compose-e2e.yml up -d --build --wait && (cd e2e && npm test); \
+	status=$$?; \
+	docker compose -p "$$project" -f docker-compose-e2e.yml down -v; \
+	exit $$status
+
 fixcode:
 	docker compose exec python ruff format .
 	docker compose exec python ruff check --fix .

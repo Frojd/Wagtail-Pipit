@@ -8,6 +8,7 @@ severity:
 scan:
   skip-dirs:
     - frontend/node_modules
+    - e2e/node_modules
     - deploy/venv
     - venv
     - .git

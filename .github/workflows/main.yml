@@ -56,6 +56,10 @@ jobs:
         run: npm audit --audit-level=high
         working-directory: Company-Project/frontend
 
+      - name: Audit E2E npm dependencies
+        run: npm audit --audit-level=high
+        working-directory: Company-Project/e2e
+
   test:
     runs-on: ubuntu-26.04
     steps:
@@ -151,3 +155,65 @@ jobs:
           npm run lint
           npm run fixcode:check
           npx jest --ci components/Button containers/NewsPage
+
+  e2e:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with:
+          version: '0.13.5'
+          checksum: 'f68d291c75783122dad58ab77def0e13f3233f358731db5d6d7e8715603b928f'
+          python-version: '3.14'
+
+      - name: Cleanup
+        run: rm -rf Company-Project
+
+      - name: Run cookiecutter
+        run: uv run --project .github/tools --frozen --only-group cookiecutter cookiecutter . --no-input
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version-file: "Company-Project/frontend/.nvmrc"
+
+      - name: Install E2E dependencies
+        run: npm ci
+        working-directory: Company-Project/e2e
+
+      - name: Typecheck E2E tests
+        run: npm run typecheck
+        working-directory: Company-Project/e2e
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: Company-Project/e2e
+
+      - name: Start full stack
+        run: |
+          cd Company-Project
+          chmod +x src/docker-entrypoint.sh
+          docker compose -f docker-compose-e2e.yml up -d --build --wait
+
+      - name: Run E2E tests
+        run: npm test
+        working-directory: Company-Project/e2e
+
+      - name: Dump container logs on failure
+        if: failure()
+        run: docker compose -f docker-compose-e2e.yml logs
+        working-directory: Company-Project
+
+      - name: Stop full stack
+        if: always()
+        run: docker compose -f docker-compose-e2e.yml down -v
+        working-directory: Company-Project
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: playwright-report
+          path: Company-Project/e2e/playwright-report/

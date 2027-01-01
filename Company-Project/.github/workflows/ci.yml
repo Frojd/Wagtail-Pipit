@@ -210,6 +210,10 @@ jobs:
         run: npm audit --audit-level=high
         working-directory: frontend
 
+      - name: Audit E2E npm dependencies
+        run: npm audit --audit-level=high
+        working-directory: e2e
+
   deploy:
     needs: [lint-frontend, lint-backend, test-frontend, test-backend, security-sca, security-iac, security-deps]
     if: github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/v')
